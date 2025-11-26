@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}在庫管理{% endblock %}
+{% block header_link_label %}在庫管理{% endblock %}
+{% block header_link_url %}{% url 'stockadmin:inventory_list' %}{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">在庫一覧（管理者用）</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <table class="table table-striped table-bordered text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>商品名</th>
+                <th>現在の在庫</th>
+                <th>入庫（+）</th>
+                <th>出庫（−）</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.stock }}</td>
+
+                <!-- 入庫 -->
+                <td>
+                    <form action="{% url 'stockadmin:update_stock' p.id %}" method="POST" class="d-flex">
+                        {% csrf_token %}
+                        <input type="number" name="change" class="form-control form-control-sm w-50"
+                            min="1" placeholder="数量">
+                        <button class="btn btn-success btn-sm ms-2">＋入庫</button>
+                    </form>
+                </td>
+
+                <!-- 出庫 -->
+                <td>
+                    <form action="{% url 'stockadmin:update_stock' p.id %}" method="POST" class="d-flex">
+                        {% csrf_token %}
+                        <input type="number" name="change" class="form-control form-control-sm w-50"
+                            min="1" placeholder="数量">
+                        <input type="hidden" name="change_sign" value="-">
+                        <button class="btn btn-danger btn-sm ms-2">－出庫</button>
+                    </form>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", (e) => {
+        let input = form.querySelector("input[name='change']");
+        let sign = form.querySelector("input[name='change_sign']");
+        if (sign) {
+            input.value = -Math.abs(input.value);  // 出庫は必ずマイナス
+        }
+    });
+});
+</script>
+
+{% endblock %}

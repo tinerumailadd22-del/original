@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}注文詳細{% endblock %}
+{% block header_link_url %}{% url 'stockadmin:stockadmin' order.id %}{% endblock %}
+{% block header_link_label %}注文詳細{% endblock %}
+
+{% block contents %}
+<div class="container mt-5">
+    <h2>注文詳細</h2>
+
+    <p><strong>注文ID:</strong> {{ order.id }}</p>
+    <p><strong>注文日:</strong> {{ order.order_date }}</p>
+    <p><strong>合計金額:</strong> ¥{{ order.total_amount|floatformat:0 }}</p>
+
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>数量</th>
+                <th>単価</th>
+                <th>小計</th>
+                <th>ステータス</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <div>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>¥{{ item.price|floatformat:0 }}</td>
+                    <td>¥{{ item.subtotal|floatformat:0 }}</td>
+                    <span class="badge 
+                        {% if order.status == 'completed' %} bg-success
+                        {% elif order.status == 'processing' %} bg-primary
+                        {% elif order.status == 'cancelled' %} bg-danger
+                        {% else %} bg-secondary {% endif %}
+                    ">
+                        {{ order.status }}
+                    </span>
+                </div>
+                {% if order.status != 'cancelled' and order.status != 'completed' %}
+                    <a href="{% url 'order:update_order_status' order.id 'cancelled' %}" 
+                        class="btn btn-sm btn-danger float-end"
+                        onclick="return confirm('本当にキャンセルしますか？');">
+                        キャンセル
+                    </a>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'order:mypage' %}" class="btn btn-primary">マイページに戻る</a>
+</div>
+{% endblock %}

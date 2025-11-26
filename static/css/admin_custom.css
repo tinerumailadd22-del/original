@@ -1,0 +1,26 @@
+/* 管理画面のテーブルを横スクロール可能にする */
+#content-main, .change-list, .module {
+    overflow-x: auto;
+}
+.change-list table {
+    width: 100%;
+    max-width: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .module table {
+        font-size: 12px;
+    }
+
+    .breadcrumbs {
+        font-size: 12px;
+    }
+
+    .form-row, .fieldBox {
+        padding: 4px 0;
+    }
+}

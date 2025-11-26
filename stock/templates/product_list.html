@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}商品一覧{% endblock %}
+{% block header_link_url %}{% url 'stock:product_list' %}{% endblock %}
+{% block header_link_label %}商品一覧{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+  <h2>商品一覧</h2>
+
+  <form method="get" class="mb-4 d-flex align-items-center">
+  <select name="category" class="form-select me-2 w-auto">
+    <option value="">すべてのカテゴリ</option>
+    {% for cat in all_categories %}
+      <option value="{{ cat.id }}" {% if cat.id|stringformat:"s" == selected_category_id %}selected{% endif %}>
+        {{ cat.name }}
+      </option>
+    {% endfor %}
+    
+  </select>
+
+  
+
+  <!--
+  <input type="text" name="q" class="form-control me-2" placeholder="商品名で検索" value="{{ query }}">
+  -->
+  <button type="submit" class="btn btn-primary">絞り込む</button>
+  </form>
+
+  {% if not categories %}
+    <p>該当する商品がありません。</p>
+  {% endif %}
+
+  {% for category in categories %}
+    <h3 class="mt-4">{{ category.name }}</h3>
+    <div class="row">
+      {% for product in category.product_set.all %}
+        <div class="col-md-4 col-sm-6 mb-3">
+          <div class="card p-3 h-100 shadow-sm">
+            <h5>{{ product.name }}</h5>
+            <p>価格: {{ product.price }} 円</p>
+            <p>在庫数: {{ product.stock }}</p>
+            <form method="post" action="{% url 'stock:cart_add' %}">
+              {% csrf_token %}
+              <div class="d-flex align-items-center mb-2">
+                <label for="quantity_{{ product.id }}" class="me-2 mb-0">数量：</label>
+                <input type="number" id="quantity_{{ product.id }}" name="quantity_{{ product.id }}"
+                       min="1" max="{{ product.stock }}" value="{{ current_qty|default:1 }}" class="form-control w-50">
+              </div>
+              <button class="btn btn-primary w-100">カートに入れる</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p>商品が登録されていません</p>
+      {% endfor %}
+    </div>
+    <div class="mt-2">
+      <a href="{% url 'stock:cart_detail' %}" class="btn btn-secondary">カートを見る</a>
+    </div>
+  {% endfor %}
+ 
+
+</div>
+
+{% include 'pagination.html' %}
+{% endblock %}

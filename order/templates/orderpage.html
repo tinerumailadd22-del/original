@@ -1,0 +1,28 @@
+<!-- order/templates/order/product_list.html -->
+{% extends 'base.html' %}
+{% block title %}注文ページ{% endblock %}
+{% block header_link_url %}{% url 'order:orderpage' %}{% endblock %}
+{% block header_link_label %}注文ページ{% endblock %}
+
+{% block contents %}
+  <div class="container mt-4">
+    <h2>注文一覧</h2>
+    <div class="row">
+      {% for product in products %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">価格: ¥{{ product.price }}</p>
+                    <p class="card-text">在庫: {{ product.stock }}個</p>
+                  <a href="" class="btn btn-primary">注文する</a>
+                </div>
+            </div>
+          </div>
+        {% empty %}
+        <p>注文可能な商品はありません。</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% include 'pagination.html' %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block header_link_label %}注文確認{% endblock %}
+{% block header_link_url %}{% url 'order:order_confirm' %}{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+    <h2>注文内容の確認</h2>
+
+    <table class="table">
+        <tr>
+            <th>商品</th>
+            <th>数量</th>
+            <th>小計</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.subtotal }} 円</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>合計：{{ total }} 円</h3>
+
+    <form method="POST" action="{% url 'order:order_confirm' %}">
+        {% csrf_token %}
+        <button class="btn btn-primary">注文を確定する</button>
+    </form>
+</div>
+{% endblock %}

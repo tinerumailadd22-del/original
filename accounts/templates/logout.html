@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block header_link_url %}{% endblock %}
+{% block header_link_label %}log out{% endblock %}
+
+{% block contents %}
+<div class = "container">
+    <div class = "row">
+        <div class = "col offset-4 py-4">
+            <h3>ログアウトしました</h3>
+            <p><a href = "{% url 'order:order' %}">トップページへ</a></p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

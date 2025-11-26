@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block header_link_label %}カート{% endblock %}
+{% block header_link_url %}{% url 'stock:cart_detail' %}{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+    <h2>カート</h2>
+
+    {% if items %}
+        <table class="table">
+            <tr>
+                <th>商品</th>
+                <th>数量</th>
+                <th>小計</th>
+            </tr>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.qty }}</td>
+                <td>{{ item.subtotal }} 円</td>
+                <td><a href="{% url 'stock:cart_remove' item.product.id %}" class="btn btn-danger">カート内の商品を削除</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>合計：{{ total }} 円</h3>
+        <p><a href="{% url 'stock:product_list' %}" class="btn btn-primary">商品選択を続ける</a></p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'order:order_confirm' %}" class="btn btn-success">注文確認へ</a>
+        {% else %}
+            <P><a href="{% url 'accounts:login' %}" class="btn btn-primary">ログインしてください</a></P>
+        {% endif %}
+
+    {% else %}
+        <p>カートは空です。</p>
+        <p><a href="{% url 'stock:product_list' %}" class="btn btn-primary">商品選択に戻る</a></p>
+    {% endif %}
+</div>
+{% endblock %}

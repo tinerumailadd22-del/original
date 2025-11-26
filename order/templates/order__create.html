@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block header_link_label %}注文する{% endblock %}
+{% block header_link_url %}{% url 'order:order_create' %}{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+    <h2>商品を選んで注文</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">注文する</button>
+    </form>
+</div>
+{% endblock %}

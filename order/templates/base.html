@@ -1,0 +1,215 @@
+{% load static %}
+<!doctype html>
+<html lang="ja">
+
+  <head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+          <meta name="generator" content="Hugo 0.84.0">
+          <title>{% block title %}{% endblock %}</title>
+
+             <!-- Bootstrap core CSS -->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/shop.jpg' %}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+
+    <style>
+    .bd-placeholder-img {font-size: 1.125rem;text-anchor: middle;-webkit-user-select: none;-moz-user-select: none;user-select: none;}
+    @media (min-width: 768px)
+    { .bd-placeholder-img-lg { font-size: 3.5rem; } }
+    </style> 
+  </head> 
+  
+  <body> 
+    <header> 
+      <div class="navbar navbar-dark bg-primary shadow-sm fixed-top"> 
+        <div class="container"> 
+          <div class="navbar-inner d-flex align-items-center"> 
+            <a href="{% url 'order:order' %}" class="navbar-brand d-flex align-items-center me-2 p-0">
+              <img src="{% static 'assets/shop.jpg' %}" alt="logo" class="navbar-brand align-items-center me-2" style="height: 40px;">
+            </a> 
+            <a href="{% block header_link_url %}#{% endblock %}" class="navbar-brand d-flex align-items-center p-0"> 
+              <strong>{% block header_link_label %}reservation{% endblock %}</strong> 
+            </a> 
+          </div> 
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation"> 
+            {% if request.session.cart %} 
+            <a href="{% url 'stock:cart_detail' %}" class="cart-link position-relative"> 
+              <img src="{% static 'assets/cart.jpg' %}" alt="Cart" style="height: 32px;"> 
+              <span class="cart-count">{{ request.session.cart|length }}</span> 
+            </a> 
+            {% endif %} 
+          </button> 
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation"> 
+            <span class="navbar-toggler-icon"></span> 
+          </button> 
+        </div> 
+      </div> 
+      <div class="collapse fixed-top" id="navbarHeader" style="
+        top: 0px; z-index: 1030;
+        background-color: rgba(60, 132, 209, 0.4);
+        backdrop-filter: blur(3px);
+        transition: max-height 0.2s ease, opacity 0.2s ease;
+      "> 
+        <div class="container"> 
+          <div class="row"> 
+            <div class="col-sm-8 col-md-7 py-4"> 
+              <h4 class="text-white"></h4> 
+              <p class="text-white"> 
+                　誰でも参加できる商品注文サイトです 
+              </p> 
+            </div> 
+            <div class="col-sm-4 offset-md-1 py-4"> 
+              <h4 class="text-white">Contact</h4> 
+              <ul class="list-unstyled"> 
+              {% if user.is_superuser %} 
+              <li><a href="{% url 'stock:stock' %}" class="text-white">在庫参照</a></li> 
+              <li><a href="{% url 'order:admin_order_list' %}" class="text-white">管理者用注文一覧</a></li> 
+              <li><a href="{% url 'accounts:admin_dashboard' %}" class="text-white">管理者ダッシュボード</a></li> 
+              {% endif %} 
+              {% if user.is_authenticated %} 
+              <li><a href="{% url 'stock:cart_detail' %}" class="text-white">カートを見る</a></li> 
+              <li><a href="{% url 'order:mypage' %}" class="text-white">マイページ</a></li> 
+              <li><a href="{% url 'accounts:logout' %}" class="text-white">ログアウト</a></li> 
+              <li><a href = "{% url 'password_reset' %}" class="text-white">パスワードのリセット</a></li> 
+              <li><a href="mailto:tdn2532004@stu.o-hara.ac.jp" class="text-white">Email me</a></li> 
+              {% else %} 
+              <li><a href="{% url 'accounts:signup' %}" class="text-white">サインアップ</a></li> 
+              <li><a href="{% url 'accounts:login' %}" class="text-white">ログイン</a></li> 
+              <li><a href="mailto:tdn2532004@stu.o-hara.ac.jp" class="text-white">Email me</a></li> 
+              <li><a href="{% url 'accounts:admin_login' %}" class="text-white">管理者用ログイン</a></li> 
+              {% endif %} 
+            </ul> 
+          </div> 
+        </div> 
+      </div> 
+    </div> 
+  </header> 
+
+  <style> 
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"); } 
+    #navbarHeader { margin-top: 56px; /* ナビバーの高さ分だけ下にずらす */ } 
+    .cart-link { position: relative; border: 1px solid #ffffff; /* 背景色と同じにする */ background-color: transparent; /* 必要に応じて背景も透明に */ padding: 0; margin: 0; display: inline-block; } 
+    .cart-link img { height: 32px !important; /* カートの高さ固定 */ width: auto !important; /* 縦横比を維持 */ object-fit: contain; /* 画像の切れを防ぐ */ padding: 0; /* 余計な余白を消す */ margin: 0; /* 余計なマージンを消す */ } 
+    .cart-count { position: absolute; top: -5px; right: -10px; background-color: red; color: white; font-size: 11px; padding: 2px 5px; border-radius: 50%; } 
+  </style> 
+
+  <main style="padding-top: 80px;"> 
+    {% if messages %} 
+    <ul class="list-unstyled" id="message-container"> 
+      {% for message in messages %} 
+      <li class="alert {{ message.tags }}">{{ message }}</li> 
+      {% endfor %} 
+    </ul> 
+    {% endif %} 
+
+    {% block contents %}{% endblock %} 
+  </main> 
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+      const navbar = document.querySelector('.navbar');
+      const collapse = document.getElementById('navbarHeader');
+
+      // collapse をナビバーの下にずらす
+      collapse.style.marginTop = navbar.offsetHeight + 'px';
+      collapse.style.overflow = 'hidden';
+      collapse.style.maxHeight = '0';
+      collapse.style.opacity = '0';
+      collapse.style.transition = 'max-height 0.4s ease, opacity 0.4s ease';
+
+      let isOpen = false;
+
+      document.querySelectorAll('.navbar-toggler').forEach(btn => {
+          btn.addEventListener('click', () => {
+              if (isOpen) {
+                  // 閉じるときはアニメーションを短く
+                  collapse.style.transition = 'max-height 0.2s ease, opacity 0.2s ease';
+                  collapse.style.maxHeight = '0';
+                  collapse.style.opacity = '0';
+              } else {
+                  // 開くときは通常のアニメーション
+                  collapse.style.transition = 'max-height 0.2s ease, opacity 0.2s ease';
+                  collapse.style.maxHeight = collapse.scrollHeight + 'px';
+                  collapse.style.opacity = '1';
+              }
+              isOpen = !isOpen;
+          });
+
+          collapse.addEventListener('transitionend', () => {
+              // 閉じた後は max-height をリセット
+              if (!isOpen) collapse.style.maxHeight = '';
+          });
+      });
+  });
+  </script>
+
+
+
+
+
+  <script>
+    // ページ読み込み後3秒でメッセージをフェードアウト
+    setTimeout(function() {
+      const container = document.getElementById('message-container');
+      if (container) {
+        // フェードアウト開始
+        container.style.transition = 'opacity 1s';
+        container.style.opacity = 0;
+
+        // 1秒後にDOMから削除
+        setTimeout(() => container.remove(), 1000);
+      }
+    }, 3000); // 3000ms = 3秒
+  </script>
+
+  
+  <style>
+  /* メッセージの見た目 */ 
+  .alert { padding: 10px; margin-bottom: 10px; border-radius: 4px; background-color: #d4edda; color: #155724; } 
+  .alert.error { background-color: #f8d7da; color: #721c24; } 
+  .alert.warning { background-color: #fff3cd; color: #856404; } 
+  .alert.info { background-color: #cce5ff; color: #004085; } 
+  </style> 
+  
+  <footer class="text-muted py-5"> 
+    <div class="container"> 
+      <p class="float-end mb-1"> 
+        <a href="#">Back to top</a> 
+      </p> 
+      <p> 
+        <a href="{% url 'order:order' %}">Reservation Home</a><br> 
+        <a href="mailto:tdn2532004@stu.o-hara.ac.jp">Email me</a> 
+      </p> 
+      <p class="mb-1">reservation is &copy; Bootstrap</p> 
+    </div> 
+  </footer> 
+
+  <script>
+    /* ===== ハンバーガー外クリックで閉じる処理 ===== */
+    document.addEventListener('click', (event) => {
+        const collapse = document.getElementById('navbarHeader');
+        const toggles = document.querySelectorAll('.navbar-toggler');
+
+        // 開いているか判定
+        const isOpen = collapse.style.maxHeight !== '0px' && collapse.style.maxHeight !== '';
+
+        if (!isOpen) return;
+
+        const clickedInsideMenu = collapse.contains(event.target);
+        const clickedToggle = [...toggles].some(btn => btn.contains(event.target));
+
+        if (clickedInsideMenu || clickedToggle) return;
+
+        // 閉じるアニメーションを速く
+        collapse.style.transition = 'max-height 0.2s ease, opacity 0.2s ease';
+        collapse.style.maxHeight = '0';
+        collapse.style.opacity = '0';
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> 
+  </body>
+</html>

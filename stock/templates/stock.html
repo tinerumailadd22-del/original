@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block header_link_label %}在庫一覧(管理者用){% endblock %}
+{% block header_link_url %}{% url 'stock:stock' %}{% endblock %}
+
+{% block contents %}
+<div class="container mt-4">
+  <h2>在庫一覧（管理者専用）</h2>
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>商品名</th>
+        <th>価格</th>
+        <th>在庫数</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }} 円</td>
+        <td>{{ product.stock }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3">在庫情報がありません</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+
+</div>
+
+  {% include 'pagination.html' %}
+<div class="container">  
+    {% if user.is_authenticated %}
+        <a href="{% url 'stockadmin:inventory_list' %}" class="btn btn-outline-primary">在庫管理</a>
+    {% endif %}
+</div>
+
+{% endblock %}

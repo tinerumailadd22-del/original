@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block header_link_url %}{% endblock %}
+{% block header_link_label %}管理者ダッシュボード{% endblock %}
+{% block contents %}
+<body>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-lg-8 col-md-12 mb-4">
+      <h2>ようこそ、{{ request.user.username }}さん</h2>
+      <p>ここに商品や注文情報のリンクを配置できます。</p>
+      <ul class="list-unstyled">
+        <li><a href="{% url 'admin:index' %}" class="btn btn-outline-primary mb-1">Django管理サイト</a></li>
+        <li><a href="{% url 'admin:order_order_changelist' %}" class="btn btn-outline-primary mb-1">注文管理ページ</a></li>
+        <li><a href="{% url 'admin:stock_product_changelist' %}" class="btn btn-outline-primary mb-1">商品管理ページ</a></li>
+        <li><a href="{% url 'admin:stock_product_add' %}" class="btn btn-outline-primary mb-1">商品追加</a></li>
+        <li><a href="{% url 'order:admin_order_list' %}" class="btn btn-outline-primary mb-1">注文一覧</a></li>
+        <li><a href="{% url 'stock:stock' %}" class="btn btn-outline-primary mb-1">在庫参照</a></li>
+      </ul>
+    </div>
+
+    <div class="col-lg-4 col-md-12">
+      <div class="card p-3 shadow sticky-top overflow-auto" style="top: 20px; max-height: 200px;">
+        <h4>オンラインユーザー</h4>
+        <ul class="mb-0">
+          {% for user in online_users %}
+              <li>{{ user.username }}</li>
+          {% empty %}
+              <li>現在オンラインのユーザーはいません</li>
+          {% endfor %}
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+{% endblock %}

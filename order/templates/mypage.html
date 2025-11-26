@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}マイページ{% endblock %}
+
+{% block header_link_url %}{% url 'order:mypage' %}{% endblock %}
+{% block header_link_label %}マイページ{% endblock %}
+
+{% block contents %}
+<div class="container mt-5">
+
+    <h2 class="mb-4">マイページ</h2>
+
+    <!-- ユーザー情報 -->
+    <div class="card p-3 mb-4 shadow">
+        <h4>ユーザー情報</h4>
+        <p><strong>ユーザー名:</strong> {{ request.user.username }}</p>
+        <p><strong>メールアドレス:</strong> {{ request.user.email }}</p>
+    </div>
+
+    <!-- 注文履歴 -->
+    <div class="card p-3 shadow">
+        <h4>注文履歴</h4>
+
+        {% if orders %}
+            <ul class="list-group mt-3">
+                {% for order in orders %}
+                    <li class="list-group-item">
+                        <div>
+                            注文日: {{ order.order_date|date:"Y-m-d H:i" }}  
+                            / 合計: ¥{{ order.total_amount }}
+                            / ステータス: 
+                            <span class="badge 
+                                {% if order.status == 'completed' %} bg-success
+                                {% elif order.status == 'processing' %} bg-primary
+                                {% elif order.status == 'cancelled' %} bg-danger
+                                {% else %} bg-secondary {% endif %}
+                            ">
+                                {{ order.status }}
+                            </span>
+                        </div>
+                        <a href="{% url 'stockadmin:stockadmin' order.id %}" class="btn btn-sm btn-outline-primary float-end">
+                            詳細
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="mt-3">まだ注文はありません。</p>
+        {% endif %}
+        <p>
+            <a href="{% url 'stock:cart_detail' %}" class="btn btn-primary">カートを見る</a>
+        </p>
+    </div>
+
+</div>
+{% endblock %}

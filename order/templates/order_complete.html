@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}注文完了{% endblock %}
+{% block header_link_url %}{% url 'order:order_complete' %}{% endblock %}
+{% block header_link_label %}ホーム{% endblock %}
+
+{% block contents %}
+<div class="container mt-5">
+    <div class="card shadow p-4 text-center">
+        <h2 class="text-success">注文が完了しました！</h2>
+        <p class="mt-2">ご注文いただきありがとうございます。</p>
+
+        <div class="mt-4">
+          <p>
+            ほかにも注文される方はこちら
+            <a href="{% url 'order:orderpage' %}" class="btn btn-primary">
+                商品一覧へ戻る
+            </a>
+          </p>
+          <p>
+            注文の詳細を確認したい方はこちら
+            <a href="{% url 'order:mypage' %}" class="btn btn-outline-secondary ms-2">
+                注文履歴を見る
+            </a>
+          </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

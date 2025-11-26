@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block header_link_url %}{% endblock %}
+{% block header_link_label %}Reservation{% endblock %}
+{% block contents %}
+  <div class="container mt-4">
+    <h2>ようこそ！</h2>
+    <p>当サイトでは、簡単に商品を注文できます。</p>
+    {% if user.is_authenticated %}
+      <a href="{% url 'stock:product_list' %}" class="btn btn-primary">商品一覧を見る</a>
+    {% else %}
+      <p><a href="{% url 'accounts:signup' %}" class="btn btn-primary">サインアップ</a></p>
+      <p><a href="{% url 'accounts:login' %}" class="btn btn-primary">ログイン</a></p>
+      <p><a href="{% url 'stock:product_list' %}" class="btn btn-primary">商品一覧を見る</a></p>
+    {% endif %}
+  </div>
+
+  <div class="container mt-4">
+      <h2>サイト紹介</h2>
+      <p>このサイトは、誰でも参加できる商品注文サイトです。</p>
+      <ul>
+          <li>商品を注文やマイページで注文履歴確認が可能</li>
+          <li>簡単にサインアップ・ログインできます</li>
+      </ul>
+      <p>ぜひお気に入りの商品を注文してみてください！</p>
+  </div>
+{% include 'pagination.html' %}
+{% endblock %}
